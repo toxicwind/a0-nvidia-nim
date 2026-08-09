@@ -1,0 +1,11 @@
+# Default config for the NVIDIA NIM provider plugin.
+#
+# Anything you put in `usr/settings.json` under nvidia_nim.* takes precedence;
+# this file is the fallback the framework reads when the user has not customised
+# the plugin. There is intentionally nothing sensitive here — the API key lives
+# in usr/secrets.env (gitignored) and is resolved by models.get_api_key().
+enabled: true
+api_base: https://integrate.api.nvidia.com/v1
+# Optional curated fallback list applied when the user has not set their own
+# fallbacks in the WebUI. Override in the WebUI's Model Configuration modal.
+fallbacks: []

@@ -1,0 +1,57 @@
+# NVIDIA NIM provider registration for Agent Zero.
+#
+# Merged into the framework's provider registry by helpers/providers.py::ProviderManager
+# at startup, alongside the base conf/model_providers.yaml. The litellm_provider is
+# "openai" because NVIDIA NIM is OpenAI-API-compatible. The framework's
+# _model_config/api/model_search.py fetches the live model list from
+# `{api_base}{endpoint_url}` with `Authorization: Bearer <key>` — both
+# required by NVIDIA NIM.
+#
+# API key resolution order (models.py::get_api_key + the plugin's
+# extensions/python/_functions/models/get_api_key/end/_10_nvapi_key_fallback.py
+# extension, which runs after the framework's default and only kicks in when
+# the default returned nothing):
+#   Framework default (models.py::get_api_key):
+#     1. API_KEY_NVIDIA_NIM
+#     2. NVIDIA_NIM_API_KEY
+#     3. NVIDIA_NIM_API_TOKEN
+#   Plugin extension fallback (end phase, only if framework returned empty):
+#     4. NVIDIA_API_KEY   -- name used in NVIDIA's own official Python example
+#                            (https://build.nvidia.com/).  Checked first so users
+#                            following the documented example work out of the box.
+#     5. NVAPI_KEY        -- NVIDIA's own canonical env-var name
+#     6. NGC_API_KEY      -- NVIDIA GPU Cloud (legacy alias)
+#
+# Get a key at https://build.nvidia.com/ -> "Get API Key".
+chat:
+  nvidia_nim:
+    name: NVIDIA NIM
+    litellm_provider: openai
+    api_key_mode: required
+    models_list:
+      endpoint_url: "/models"
+      # NVIDIA NIM returns the standard OpenAI /v1/models JSON shape, so the
+      # default "openai" format parser works without any custom code.
+    kwargs:
+      api_base: https://integrate.api.nvidia.com/v1
+      # extra_headers (optional): NVIDIA NIM also accepts the standard
+      # `Authorization: Bearer <key>` which the framework sends automatically,
+      # so no custom header is required.
+utility:
+  nvidia_nim:
+    name: NVIDIA NIM
+    litellm_provider: openai
+    api_key_mode: required
+    models_list:
+      endpoint_url: "/models"
+    kwargs:
+      api_base: https://integrate.api.nvidia.com/v1
+embedding:
+  nvidia_nim:
+    name: NVIDIA NIM
+    litellm_provider: openai
+    api_key_mode: required
+    models_list:
+      endpoint_url: "/models"
+    kwargs:
+      api_base: https://integrate.api.nvidia.com/v1

@@ -1,0 +1,9 @@
+name: nvidia_nim
+title: NVIDIA NIM
+description: Adds NVIDIA NIM (integrate.api.nvidia.com) as an OpenAI-compatible chat and utility model provider. Drop-in provider — no core framework changes; survives upstream updates.
+version: 1.0.0
+settings_sections:
+  - external
+per_project_config: false
+per_agent_config: false
+always_enabled: true
