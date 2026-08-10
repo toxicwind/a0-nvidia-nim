@@ -47,7 +47,7 @@ In the WebUI → **Settings → External** → **NVIDIA NIM**, flip the toggle O
 In **Settings → Models** → Chat or Utility:
 
 1. Set the **Provider** dropdown to `NVIDIA NIM`.
-2. The model list is auto-discovered from `https://integrate.api.nvidia.com/v1/models` using your `Authorization: Bearer *** key. Pick any model — popular picks:
+2. The model list is auto-discovered from `https://integrate.api.nvidia.com/v1/models` using your `Authorization: Bearer <key>` header. Pick any model — popular picks:
    - `meta/llama-3.1-70b-instruct`
    - `meta/llama-3.1-405b-instruct`
    - `mistralai/mistral-large-2-instruct`
@@ -62,7 +62,7 @@ The exact model slug must match the entry returned by `GET /v1/models` (case-sen
 | Concern | Where it lives |
 |---|---|
 | Provider registration | `conf/model_providers.yaml` — merged by `helpers/providers.py::ProviderManager` at startup |
-| Model discovery | `plugins/_model_config/api/model_search.py::_fetch_models` — auto-calls `GET {api_base}/models` with `Authorization: Bearer ***` |
+| Model discovery | `plugins/_model_config/api/model_search.py::_fetch_models` — auto-calls `GET {api_base}/models` with `Authorization: Bearer <key>` |
 | API key lookup | `models.py::get_api_key("nvidia_nim")` — checks `API_KEY_NVIDIA_NIM` / `NVIDIA_NIM_API_KEY` / `NVIDIA_NIM_API_TOKEN` / `NVAPI_KEY` |
 | LiteLLM transport | `litellm_provider: openai` — LiteLLM speaks OpenAI-protocol to `api_base` with `api_key` |
 | Chat call | `models.py::unified_call` → `litellm.acompletion(model="nvidia_nim/<name>", api_base=..., api_key=...)` |
@@ -95,7 +95,7 @@ Note the model names must match exactly what `GET /v1/models` returns — the pr
 ### "401 Unauthorized" on model list fetch
 - Your `API_KEY_NVIDIA_NIM` is missing or wrong. The same key must be valid at <https://build.nvidia.com/>. Test in CLI:
   ```bash
-  curl -H "Authorization: Bearer *** https://integrate.api.nvidia.com/v1/models
+  curl -H "Authorization: Bearer $API_KEY_NVIDIA_NIM" https://integrate.api.nvidia.com/v1/models
   ```
 
 ### "404 Not Found" on chat call

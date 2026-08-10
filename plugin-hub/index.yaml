@@ -1,0 +1,37 @@
+# Plugin Hub submission manifest (agent0ai/a0-plugins).
+#
+# This file is NOT read by the agent-zero runtime (the runtime reads
+# plugin.yaml). It is the index entry for the community Plugin Hub. To
+# publish, copy this file (and the optional thumbnail.png) to:
+#   plugins/nvidia_nim/
+# in a fork of https://github.com/agent0ai/a0-plugins, then open a PR.
+# A square source thumbnail exists at webui/thumbnail.png (256x256) --
+# copy it into the folder as thumbnail.png.
+#
+# Pre-req: the GitHub repo below MUST be public (the Hub fetches the
+# README from raw.githubusercontent.com and the installer clones a
+# public git URL). This repo is made public as part of the contribution.
+#
+# CI rules (see skills/a0-contribute-plugin/SKILL.md):
+#   - title max 50 chars, description max 500 chars, tags max 5
+#   - folder name ^[a-z0-9_]+$ (no leading _) -> nvidia_nim
+#   - remote plugin.yaml `name` must equal this folder name (it does:
+#     `name: nvidia_nim`)
+#   - github URL must be unique in the index and point to an existing
+#     public repo
+#   - remote repo root must contain LICENSE (it does: MIT)
+
+title: NVIDIA NIM
+description: >-
+  Adds NVIDIA NIM (integrate.api.nvidia.com) as an OpenAI-compatible chat,
+  utility, and embedding model provider for Agent Zero. Pure drop-in — no
+  core framework changes, survives upstream updates. Models are
+  auto-discovered from the NIM /v1/models endpoint and appear in the model
+  selector. Requires a free NVIDIA API key from build.nvidia.com.
+github: https://github.com/Olszalsik/a0-nvidia-nim
+tags:
+  - models
+  - providers
+  - nvidia
+  - llm
+  - inference
