@@ -30,8 +30,7 @@ description: >-
   selector. Requires a free NVIDIA API key from build.nvidia.com.
 github: https://github.com/Olszalsik/a0-nvidia-nim
 tags:
-  - models
-  - providers
-  - nvidia
   - llm
-  - inference
+  - embeddings
+  - api
+  - integration
